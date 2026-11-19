@@ -20,7 +20,7 @@
 | 任务或风险 | 入口 |
 | --- | --- |
 | 新项目初始化；维护模板本身不触发 | [初始化](.agents/skills/seek-initialize/SKILL.md) |
-| 项目事实、结构或文档生命周期 | [文档维护](.agents/skills/seek-doc/SKILL.md) |
+| 项目事实、结构或文档生命周期；发布切换、退役或对外行为改变（即使没改 Markdown） | [文档维护](.agents/skills/seek-doc/SKILL.md) |
 | 文字、注释、提示词的完整性与精简 | [表达标准](.agents/skills/seek-prose/SKILL.md) |
 | Notes 取代、保留、删除与归档 | [Agent Notes](.agents/skills/seek-notes/SKILL.md) |
 | 实现、接口、测试、规则和文档变更审查 | [代码审查](.agents/skills/seek-code-review/SKILL.md) |
