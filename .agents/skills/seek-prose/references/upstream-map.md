@@ -2,6 +2,8 @@
 
 改编自 DeepSeek Harness 固定提交 `8bd073392eef6f54e921a093b95076248eb08cbb` 的 [dsh-prose-standard](https://github.com/deepseek-ai/deepseek-harness/blob/8bd073392eef6f54e921a093b95076248eb08cbb/.agents/skills/dsh-prose-standard/SKILL.md) 及 [17 组示例](https://github.com/deepseek-ai/deepseek-harness/blob/8bd073392eef6f54e921a093b95076248eb08cbb/.agents/skills/dsh-prose-standard/references/examples.md)。
 
+文档对齐补充以 `2e39e70` 的[表达标准](https://github.com/deepseek-ai/deepseek-harness/blob/2e39e70496aa02986ca6a820c5d497e816b69d7e/.agents/skills/dsh-prose-standard/SKILL.md)为准。沿用已覆盖的权限、排除、派生内容、各处必要命题和文案行为证据；明确执行者、统一术语，并在交付差异中先核对事实保全再核对表达。不移植产品专属字典、快照或校验器。
+
 Copyright (c) 2026 DeepSeek。上游为 MIT；完整许可见 [DeepSeek Harness MIT](../../../../LICENSES/DeepSeek-Harness-MIT.txt)，归属说明见 [第三方通知](../../../../THIRD_PARTY_NOTICES.md)。
 
 | 上游原则 | 处理与本地位置 |

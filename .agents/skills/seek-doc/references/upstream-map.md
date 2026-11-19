@@ -2,6 +2,8 @@
 
 本 Skill 核心文档方法改编自 DeepSeek Harness 固定提交 `8bd073392eef6f54e921a093b95076248eb08cbb` 的 [dsh-doc](https://github.com/deepseek-ai/deepseek-harness/blob/8bd073392eef6f54e921a093b95076248eb08cbb/.agents/skills/dsh-doc/SKILL.md)，不是对上游最新版本的持续同步承诺。本轮对照 `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`，升级指南已恢复独立的 seek-create-upgrade-guide 入口；扩展翻译恢复独立且只能按名称手动调用的 seek-translate-docs，不能从普通文档流程自动加载。中文改写保留通用决策与失败分支，未复制产品目录或执行命令作为通用事实。
 
+文档对齐补充以 `2e39e70` 的[分层规范](https://github.com/deepseek-ai/deepseek-harness/blob/2e39e70496aa02986ca6a820c5d497e816b69d7e/docs/AGENTS.md)和[写作 Skill](https://github.com/deepseek-ai/deepseek-harness/blob/2e39e70496aa02986ca6a820c5d497e816b69d7e/.agents/skills/dsh-doc-writing/SKILL.md)为准。分层及明确排除项归 docs/AGENTS；教程与参考的次序、读者深度、内容验收、事实核验、结构后表达的审查做法归 seek-doc。既有站点、类型映射、配对和生成检查仍按项目条件使用，不引入 Cordis、强制元数据、双语机制或英文预算。
+
 Copyright (c) 2026 DeepSeek。上游为 MIT；完整许可见 [DeepSeek Harness MIT](../../../../LICENSES/DeepSeek-Harness-MIT.txt)，归属说明见 [第三方通知](../../../../THIRD_PARTY_NOTICES.md)。
 
 | 上游条目 | 处理 | 本地落点与理由 |

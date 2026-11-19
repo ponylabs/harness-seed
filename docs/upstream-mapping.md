@@ -1,8 +1,10 @@
 # 上游迁移映射
 
-当前对照版本为 DeepSeek Harness `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`；最初迁移基线为 `8bd073392eef6f54e921a093b95076248eb08cbb`。这是中文通用适配，不保证与上游完全等价；[来源和完整许可](../THIRD_PARTY_NOTICES.md)必须随改编内容保留。
+通用迁移的对照版本为 DeepSeek Harness `fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`；最初迁移基线为 `8bd073392eef6f54e921a093b95076248eb08cbb`。这是中文通用适配，不保证与上游完全等价；[来源和完整许可](../THIRD_PARTY_NOTICES.md)必须随改编内容保留。
 
 优先保留上游职责和触发方式，去掉产品专属事实而不去掉关键判断。当前 UI 分级审查等方法来自上游后续版本，不视为原迁移时已有的全部内容。以下记录方法去向与适配边界，不表示全部已通过真实 Agent 场景验收。
+
+文档分层、写作与表达另对照 `2e39e70`；逐项适配及不移植的产品机制见[文档方法](../.agents/skills/seek-doc/references/upstream-map.md)和[表达方法](../.agents/skills/seek-prose/references/upstream-map.md)。其余 Skill 的比较基线不变。
 
 ## 独立入口与条件方法
 
