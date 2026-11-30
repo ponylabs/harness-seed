@@ -5,6 +5,7 @@
 - 上游：[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)。
 - 固定版本：[fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159](https://github.com/deepseek-ai/deepseek-harness/tree/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159)。
 - 文档分层、写作和表达方法的补充对照：[2e39e70496aa02986ca6a820c5d497e816b69d7e](https://github.com/deepseek-ai/deepseek-harness/tree/2e39e70496aa02986ca6a820c5d497e816b69d7e)。
+- 文档语义验收补充对照：[841f76d](https://github.com/deepseek-ai/deepseek-harness/tree/841f76d3c51966375ebed9b25512ebce4ac02079)。
 - 上游版权：Copyright (c) 2026 DeepSeek。
 - 上游许可：MIT；[完整原文](LICENSES/DeepSeek-Harness-MIT.txt)随改编内容保留，不以中文摘要替代。
 - 改编范围和排除理由见[迁移映射](docs/upstream-mapping.md)。

@@ -4,7 +4,9 @@
 
 优先保留上游职责和触发方式，去掉产品专属事实而不去掉关键判断。当前 UI 分级审查等方法来自上游后续版本，不视为原迁移时已有的全部内容。以下记录方法去向与适配边界，不表示全部已通过真实 Agent 场景验收。
 
-文档分层、写作与表达另对照 `2e39e70`；逐项适配及不移植的产品机制见[文档方法](../.agents/skills/seek-doc/references/upstream-map.md)和[表达方法](../.agents/skills/seek-prose/references/upstream-map.md)。其余 Skill 的比较基线不变。
+文档分层、写作与表达另对照 `2e39e70`；逐项适配及不移植的产品机制见[文档方法](../.agents/skills/seek-doc/references/upstream-map.md)和[表达方法](../.agents/skills/seek-prose/references/upstream-map.md)。其余 Skill 的比较基线不变，以下语义审查补充除外。
+
+文档语义验收补充对照 [写作 Skill](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/.agents/skills/dsh-doc-writing/SKILL.md#fact-check-procedure-test-do-not-assume)和[代码审查 Skill](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/.agents/skills/dsh-code-review/SKILL.md#blocking-requirements)：沿用实际操作取证、同一变更维护事实和审查者检查语义缺口。分别落在 [seek-doc 的事实回查](../.agents/skills/seek-doc/references/review.md#交付前的事实回查)和 [seek-code-review](../.agents/skills/seek-code-review/SKILL.md)；不复制上游 CI、语言或包目录要求。
 
 ## 独立入口与条件方法
 
