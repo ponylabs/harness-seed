@@ -34,7 +34,7 @@ description: 设计、实现或审查用户可见界面的对齐、间距、图�
 
 布局读 [对齐](references/alignment.md) 和 [间距](references/spacing.md)；选择、绘制、复用或审查图标及图标控件时读 [图标](references/icons.md)。其他任务只读相关部分，不默认全量加载。
 
-Web 项目按 [文档约定](../../../docs/AGENTS.md) 使用实际项目的 `docs/web-styling.md`；需要独立圆角规范时使用 `docs/ui-radius.md`。参数值归实际主题和组件实现，文档拥有语义、映射与例外。没有这些场景时不建空文件，不采用 DeepSeek 的字号、字体、圆角、颜色、固定最小宽度和产品审批名单。
+先检查项目的主题、共享组件和同类页面。已有 `docs/web-styling.md` 或 `docs/ui-radius.md` 时，按其中的适用场景选择实现。需要给后续维护者说明跨页约定时，按[文档约定](../../../docs/AGENTS.md)判断是否建页。参数值由实际主题和组件维护。字号、字体、圆角、颜色、最小宽度和审查责任均沿用本项目的约定。
 
 ## 先复用再新增
 
