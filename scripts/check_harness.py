@@ -204,15 +204,11 @@ def archive_plan(root: Path, seal: bool = False, baseline_ref: str | None = None
                     if not valid:
                         errors.append(f'归档元数据无效：{relative}（implemented 后须为有效且不早于首次日期的 Archived 日期）')
                     artifacts[child.relative_to(archive).as_posix()] = 'sha256:' + hashlib.sha256(data).hexdigest()
-        if not (archive / 'AGENTS.md').is_file():
-            errors.append('归档缺少 archived/AGENTS.md')
         if manifest_path.exists() and not manifest_path.is_symlink():
             try:
                 existing = parse_manifest(manifest_path.read_text(encoding='utf-8'))
             except (OSError, UnicodeError, ValueError) as exc:
                 errors.append(f'归档 manifest 无效：{exc}')
-        elif not seal:
-            errors.append('归档缺少 manifest.json；使用 --seal-archives 封存新文件')
     # 与可信变更前 Git 基准比较，防止同时篡改正文和 manifest。
     explicit = baseline_ref is not None or 'HARNESS_ARCHIVE_BASE_REF' in os.environ
     ref = baseline_ref if baseline_ref is not None else os.environ.get('HARNESS_ARCHIVE_BASE_REF', 'HEAD')
@@ -222,11 +218,15 @@ def archive_plan(root: Path, seal: bool = False, baseline_ref: str | None = None
             raise ValueError(result.stderr.strip() or 'Git 基准读取失败')
         return result.stdout
     try:
-        if explicit and ref == '0' * 40:
-            baseline = {}  # GitHub 首次 push 没有变更前提交。
-        else:
-            git('rev-parse', '--verify', f'{ref}^{{commit}}')
-            baseline = parse_manifest(git('show', f'{ref}:{ARCHIVE_MANIFEST}')) if git('ls-tree', '--name-only', ref, '--', ARCHIVE_MANIFEST).strip() else {}
+        baseline = {}
+        if not (explicit and ref == '0' * 40):  # 首次推送没有变更前提交。
+            commit = git('rev-parse', '--verify', f'{ref}^{{commit}}').strip()
+            if git('rev-parse', '--show-prefix').strip():
+                tracked = git('ls-tree', '--name-only', commit, '--', '.') or git('ls-files', '--', '.')
+                if not tracked:
+                    raise ValueError('待检查目录在该提交和索引中均无跟踪文件')
+            if git('ls-tree', '--name-only', commit, '--', ARCHIVE_MANIFEST).strip():
+                baseline = parse_manifest(git('show', f'{commit}:./{ARCHIVE_MANIFEST}'))
         for path, digest in baseline.items():
             if existing.get(path) != digest:
                 errors.append(f'归档基准封存被改变或删除：{path}')
@@ -241,17 +241,16 @@ def archive_plan(root: Path, seal: bool = False, baseline_ref: str | None = None
     added = {path: digest for path, digest in artifacts.items() if path not in existing}
     if not seal:
         errors.extend(f'归档尚未封存：{path}' for path in added)
+    if not seal or not added:
+        return errors, None
     rendered = json.dumps({'version': 1, 'files': dict(sorted((existing | added).items()))}, ensure_ascii=False, indent=2) + '\n'
-    return errors, rendered if archive.exists() else None
+    return errors, rendered
 
 
 def check(root: Path, *, seal_archives: bool = False, baseline_ref: str | None = None) -> list[str]:
     """返回错误列表；不读取仓库之外的符号链接目标。"""
     root = root.resolve()
     errors = []
-    for legacy in ('docs/rfc', 'docs/rfcs'):
-        if (root / legacy).exists():
-            errors.append(f'旧 Notes 位置禁止使用：{legacy}')
     notes_root = root / '.agents/notes'
     if notes_root.is_dir() and not notes_root.is_symlink():
         for lifecycle in notes_root.iterdir():

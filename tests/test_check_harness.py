@@ -49,7 +49,6 @@ class HarnessChecks(unittest.TestCase):
         return subprocess.run(['git', *args], cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
 
     def seal(self):
-        self.write('.agents/notes/archived/AGENTS.md', '# 冻结规则\n')
         self.assertEqual(MODULE.check(self.root, seal_archives=True), [])
 
     def test_minimal_project(self):
@@ -171,12 +170,12 @@ class HarnessChecks(unittest.TestCase):
         self.write(path, self.note('rejected').replace(' — 方案不适合', ''))
         self.assertTrue(MODULE.check(self.root))
 
-    def test_legacy_note_roots_rejected_even_empty(self):
+    def test_independent_project_proposals_are_regular_documents(self):
         for path in ('docs/rfc', 'docs/rfcs'):
-            target = self.root / path
-            target.mkdir()
-            self.assertTrue(any('旧 Notes' in error for error in MODULE.check(self.root)))
-            target.rmdir()
+            self.write(f'{path}/import.md', '# 导入格式提案\n')
+        self.assertEqual(MODULE.check(self.root), [])
+        self.write('docs/rfc/import.md', '[示例](missing-example.md)\n')
+        self.assertTrue(any('失效文件链接' in error for error in MODULE.check(self.root)))
 
     def test_unknown_empty_note_directories_rejected(self):
         for path in ('draft', 'implemented/refactor', 'archived/refactor'):
@@ -189,8 +188,19 @@ class HarnessChecks(unittest.TestCase):
         self.init_git()
         path = '.agents/notes/archived/process/2026-11-04-example.md'
         self.write(path, self.note('archived'))
-        self.write('.agents/notes/archived/AGENTS.md', '# 冻结规则\n')
         return path
+
+    def test_empty_archive_needs_no_manifest_or_local_rules(self):
+        archive = self.root / '.agents/notes/archived'
+        (archive / 'process').mkdir(parents=True)
+        self.assertEqual(MODULE.check(self.root), [])
+        self.seal()
+        self.assertFalse((archive / 'manifest.json').exists())
+        self.write('.agents/notes/archived/AGENTS.md', '# 本项目的归档约定\n')
+        old_manifest = '{"version":1,"files":{}}\n'
+        self.write(MODULE.ARCHIVE_MANIFEST, old_manifest)
+        self.seal()
+        self.assertEqual((archive / 'manifest.json').read_text(), old_manifest)
 
     def test_archive_must_be_sealed(self):
         self.prepare_archive()
@@ -264,6 +274,28 @@ class HarnessChecks(unittest.TestCase):
         self.write('.agents/notes/archived/process/2026-11-04-example.md', self.note('archived'))
         self.write('.agents/notes/archived/AGENTS.md', '# 规则\n')
         self.assertTrue(any('基准' in error for error in MODULE.check(self.root, seal_archives=True)))
+
+    def test_subproject_uses_its_own_archive_in_the_shared_repository(self):
+        path = self.prepare_archive()
+        self.seal()
+        self.git('add', '.')
+        self.git('commit', '-qm', 'outer archive')
+        self.root = self.root / 'projects' / 'inner'
+        for name in MODULE.REQUIRED_DOCUMENTS:
+            self.write(name, '# 子项目\n')
+        self.write(path, self.note('archived') + '子项目的历史理由。\n')
+        # 临时导出项目不能借用祖先仓库来封存。
+        self.assertTrue(any('基准' in error for error in MODULE.check(self.root, seal_archives=True)))
+        self.assertFalse((self.root / MODULE.ARCHIVE_MANIFEST).exists())
+        # 新子项目纳入父仓后即可首次封存，此时 HEAD 还没有该子树。
+        self.git('add', '.')
+        self.seal()
+        self.git('add', '.')
+        self.git('commit', '-qm', 'inner archive')
+        self.assertEqual(MODULE.check(self.root), [])
+        (self.root / MODULE.ARCHIVE_MANIFEST).unlink()
+        (self.root / path).unlink()
+        self.assertTrue(any('基准封存' in error for error in MODULE.check(self.root)))
 
     def test_ci_zero_before_is_explicit_empty_baseline(self):
         self.write('.agents/notes/archived/process/2026-11-04-example.md', self.note('archived'))
