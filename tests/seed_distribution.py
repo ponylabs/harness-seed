@@ -8,7 +8,7 @@ from pathlib import Path
 
 SEED_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SEED_ROOT / 'scripts'))
-from check_harness import REQUIRED_DOCUMENTS, inline_targets, prose_lines
+from check_harness import REQUIRED_DOCUMENTS, check, inline_targets, prose_lines
 
 # 只列模板随附的入口，不从派生项目的整个 skills 目录推断模板所有权。
 # 新增、移除或更名模板自带 Skill 时，同步此清单及根路由。
@@ -79,6 +79,11 @@ class BundledSkillScope(unittest.TestCase):
             skill = self.root / '.agents/skills' / name / 'SKILL.md'
             skill.parent.mkdir(parents=True)
             skill.write_text(f'---\nname: {name}\ndescription: 模板入口。\n---\n', encoding='utf-8')
+        for path in REQUIRED_DOCUMENTS:
+            document = self.root / path
+            if not document.exists():
+                document.parent.mkdir(parents=True, exist_ok=True)
+                document.write_text('# 派生项目\n', encoding='utf-8')
 
     def test_custom_skills_do_not_expand_bundled_scope(self):
         for name in ('import-quotes', 'seek-business-import'):
@@ -108,12 +113,21 @@ class BundledSkillScope(unittest.TestCase):
         routing.write_text(text.replace(link, f'seek-doc\n```md\n{link}\n```'), encoding='utf-8')
         self.assertEqual(bundled_skill_errors(self.root), ['seek-doc: 缺少根路由'])
 
+    def test_downstream_can_keep_provenance_when_omitting_a_skill(self):
+        for path in ('docs/upstream-mapping.md', 'THIRD_PARTY_NOTICES.md'):
+            shutil.copy2(SEED_ROOT / path, self.root / path)
+        shutil.copytree(SEED_ROOT / 'LICENSES', self.root / 'LICENSES')
+
+        name = 'seek-merging-stacked-prs'
+        shutil.rmtree(self.root / '.agents/skills' / name)
+        entry = self.root / 'AGENTS.md'
+        routes = entry.read_text(encoding='utf-8').splitlines(keepends=True)
+        entry.write_text(''.join(line for line in routes if name not in line), encoding='utf-8')
+
+        self.assertEqual(check(self.root), [])
+        self.assertEqual(bundled_skill_errors(self.root), [f'{name}: 缺少模板自带入口'])
+
     def test_retired_initialization_route_exits_project_checks(self):
-        for path in REQUIRED_DOCUMENTS:
-            document = self.root / path
-            if not document.exists():
-                document.parent.mkdir(parents=True, exist_ok=True)
-                document.write_text('# 派生项目\n', encoding='utf-8')
         for path in ('scripts/check_harness.py', 'tests/test_check_harness.py', 'tests/seed_distribution.py'):
             destination = self.root / path
             destination.parent.mkdir(parents=True, exist_ok=True)

@@ -39,8 +39,7 @@ description: 在明确范围内创建、重构、审阅、审计或迁移项目�
 - [审查与验证](references/review.md)：读者验收、规模控制、检查选择和负例。
 - [页面表达与导航](references/page-style.md)：读者深度、清晰措辞、折叠与渲染安全。
 - [可选骨架](templates/document-patterns.md)：按职责选取，不能整批生成空文档。
-- [来源与迁移覆盖](references/upstream-map.md)：本 Skill 的上游基线和适配理由，仅维护模板或审计迁移时读取。
 
 ## 专项工作
 
-对外破坏性变化使用 [升级指南](../seek-create-upgrade-guide/SKILL.md)。普通文档改动按项目已有语言政策最小同步；扩展翻译流程只能由用户按名称调用，不能从本 Skill 自动加载。
+外部用户或集成方需要迁移时，检查已有升级说明；已启用 `seek-create-upgrade-guide` 的项目可使用该方法。普通文档改动按项目已有语言政策同步。扩展翻译仅由用户按名称调用。
