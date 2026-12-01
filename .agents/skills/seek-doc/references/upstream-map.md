@@ -8,7 +8,7 @@ Copyright (c) 2026 DeepSeek。上游为 MIT；完整许可见 [DeepSeek Harness 
 
 | 上游条目 | 处理 | 本地落点与理由 |
 | --- | --- | --- |
-| 主流程：定位、分类、模板、核验、审阅 | 保留并展开失败分支 | SKILL 的八步主线，fact-checking 与 review |
+| 主流程：定位、分类、模板、核验、审阅 | 按改动影响选择步骤 | SKILL 的「按影响处理」与「新建、重组或审阅文档」，核验方法见 fact-checking 和 review |
 | 主流程：先审语料再结构调整、预算顺序 | 保留 | review：先归属、再精简、最后有据调整预算 |
 | structure-hierarchy：入口、用户到开发者深度、概念解释 | 保留 | document-types、page-style；小页和机器格式例外保留 |
 | structure-hierarchy：小规则文件、索引、探索入口 | 保留判断标准 | document-types、page-style；独立职责才拆分，不按行数碎片化 |
