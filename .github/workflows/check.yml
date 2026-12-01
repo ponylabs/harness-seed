@@ -17,5 +17,7 @@ jobs:
         env:
           HARNESS_ARCHIVE_BASE_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
       - run: python3 -m unittest discover -s tests -v
+      - name: 检查 Seed 分发内容
+        run: python3 tests/seed_distribution.py -v
       - name: 检查当前版本全部跟踪文件的空白错误
         run: git diff --check "$(git hash-object -t tree /dev/null)" HEAD

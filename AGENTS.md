@@ -38,7 +38,7 @@
 | 对外破坏性变化与升级说明 | [升级指南](.agents/skills/seek-create-upgrade-guide/SKILL.md) |
 | 录制真实界面演示 | [界面录制](.agents/skills/seek-record-browser-gif/SKILL.md) |
 
-扩展翻译流程只允许用户明确按名称调用 `seek-translate-docs`；其他 Skill 不得自动选择或加载它。普通多语言同步按项目已有文档约定处理，不因此启动扩展流程。
+扩展翻译流程只允许用户明确按名称调用 [seek-translate-docs](.agents/skills/seek-translate-docs/SKILL.md)。其他 Skill 不得自动选择或加载它。普通多语言同步按项目已有文档约定处理，不因此启动扩展流程。
 
 ## 本仓库验证
 
